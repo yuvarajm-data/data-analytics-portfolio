@@ -1,5 +1,5 @@
 
-<div align="center">
+##
 
 <img src="73566ca9-462e-46da-8c6a-3d833432ea75.png" width="100%" />
 
