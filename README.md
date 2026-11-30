@@ -1,33 +1,31 @@
 
-##
-
+<div align="center">
 <img src="73566ca9-462e-46da-8c6a-3d833432ea75.png" width="100%" />
-
-# 👋 HELLO, I'M YUVARAJ M
-
-### 📊 ASPIRING DATA ANALYST
-
-**Turning Raw Data Into Meaningful Insights**
-
 </div>
 
----
+# 👋 Hello, I'm Yuvaraj M
 
-<h2 align="center">👨‍💻 ABOUT ME</h2>
+### Aspiring Data Analyst
 
-Hi! I'm Yuvaraj M, an aspiring Data Analyst passionate about transforming raw data into meaningful business insights.
-
-- 📊 Interested in Data Analytics and Business Intelligence
-- 🐍 Working with Python and Pandas
-- 🗄️ Learning SQL for data analysis
-- 📈 Building interactive Power BI dashboards
-- 🎯 Passionate about solving real-world problems using data
+Turning Raw Data Into Meaningful Insights
 
 ---
 
-<h2 align="center">⚡ TECHNICAL SKILLS</h2>
+## 👨‍💻 About Me
 
-<p align="center">
+Hi! I'm Yuvaraj M, an aspiring Data Analyst passionate about transforming raw data into meaningful insights.
+
+- Interested in Data Analytics and Business Intelligence.
+- Working with Python and Pandas.
+- Learning SQL for data analysis.
+- Building interactive Power BI dashboards.
+- Interested in solving real-world business problems.
+
+---
+
+## ⚡ Technical Skills
+
+<p align="left">
 <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
 <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white"/>
 <img src="https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white"/>
@@ -38,18 +36,18 @@ Hi! I'm Yuvaraj M, an aspiring Data Analyst passionate about transforming raw da
 
 ---
 
-<h2 align="center">🚀 FEATURED PROJECTS</h2>
+## 🚀 Featured Projects
 
-### 🟠 01. SWIGGY FOOD DELIVERY ANALYSIS
+### 1. Swiggy Food Delivery Analysis
 
 **Tools:** Python | Pandas | SQL | Power BI
 
 - Cleaned and processed food delivery data.
 - Analyzed customer ratings and order trends.
 - Explored revenue and restaurant performance.
-- Developed an interactive Power BI dashboard.
+- Created an interactive Power BI dashboard.
 
-### 🔵 02. HR ANALYSIS DASHBOARD
+### 2. HR Analysis Dashboard
 
 **Tools:** Power BI | Excel | Data Analytics
 
@@ -58,17 +56,17 @@ Hi! I'm Yuvaraj M, an aspiring Data Analyst passionate about transforming raw da
 - Created HR performance KPIs.
 - Designed an interactive HR dashboard.
 
-### 🟣 03. HEALTHCARE AI & MACHINE LEARNING
+### 3. Healthcare AI & Machine Learning
 
 **Tools:** Python | Machine Learning | Power BI
 
 - Exploring healthcare data analytics.
 - Learning predictive analytics techniques.
-- Developing an AI-powered analytics project.
+- Developing a healthcare analytics project.
 
 ---
 
-<h2 align="center">📚 CURRENTLY LEARNING</h2>
+## 📚 Currently Learning
 
 - Advanced SQL
 - Python for Data Analytics
@@ -78,9 +76,9 @@ Hi! I'm Yuvaraj M, an aspiring Data Analyst passionate about transforming raw da
 
 ---
 
-<h2 align="center">🤝 CONNECT WITH ME</h2>
+## 🤝 Connect With Me
 
-<p align="center">
+<p align="left">
 <a href="https://github.com/yuvarajm-data">
 <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
 </a>
@@ -88,10 +86,6 @@ Hi! I'm Yuvaraj M, an aspiring Data Analyst passionate about transforming raw da
 
 ---
 
-<div align="center">
+### ⭐ Thanks for Visiting My Portfolio!
 
-### ⭐ THANK YOU FOR VISITING MY PORTFOLIO!
-
-**BUILD • ANALYZE • INNOVATE**
-
-</div>
+**Build • Analyze • Innovate**
