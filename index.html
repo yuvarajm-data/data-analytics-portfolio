@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yuvaraj M Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: left-aligned editorial column. A SQL query in the hero introduces him; sections are ruled rows, not cards. */
+:root {
+  --bg: #F2F5F4;
+  --surface: #E6ECEA;
+  --fg: #12201D;
+  --muted: #4D605B;
+  --rule: #C5D1CE;
+  --accent: #0A6A70;
+  --on-accent: #FFFFFF;
+  --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1517; --surface: #16211F; --fg: #E3EDEA; --muted: #9DB1AC;
+    --rule: #263633; --accent: #54C7C2; --on-accent: #08201F; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1517; --surface: #16211F; --fg: #E3EDEA; --muted: #9DB1AC;
+  --rule: #263633; --accent: #54C7C2; --on-accent: #08201F; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 980px; margin: 0 auto; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--rule); }
+.mark { font-family: var(--f-mono); font-size: 14px; font-weight: 500; letter-spacing: .02em; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.top nav a { font-family: var(--f-mono); font-size: 13px; color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--accent); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; padding-block: 56px 64px; align-items: center; }
+.eyebrow { font-family: var(--f-mono); font-size: 13px; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 14px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.6rem, 7.5vw, 4.6rem); line-height: 1; letter-spacing: -.03em; margin: 0 0 18px; text-wrap: balance; }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 34ch; margin: 0 0 26px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; font-family: var(--f-mono); font-size: 13px; font-weight: 500; padding: 11px 18px; border-radius: 4px; text-decoration: none; border: 1px solid var(--accent); }
+.btn.solid { background: var(--accent); color: var(--on-accent); }
+.btn.ghost { color: var(--accent); background: transparent; }
+.btn:hover { filter: brightness(1.08); }
+
+.query { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; min-width: 0; }
+.query .bar { font-family: var(--f-mono); font-size: 12px; color: var(--muted); padding: 9px 14px; border-bottom: 1px solid var(--rule); }
+.query pre { margin: 0; padding: 16px 14px; font-family: var(--f-mono); font-size: 13.5px; line-height: 1.7; overflow-x: auto; }
+.kw { color: var(--accent); font-weight: 500; }
+.res { border-top: 1px solid var(--rule); overflow-x: auto; }
+.res table { border-collapse: collapse; width: 100%; font-family: var(--f-mono); font-size: 12.5px; min-width: 420px; }
+.res th, .res td { text-align: left; padding: 8px 14px; white-space: nowrap; }
+.res th { color: var(--muted); font-weight: 400; border-bottom: 1px solid var(--rule); }
+
+/* sections */
+section { padding-block: 56px; border-top: 1px solid var(--rule); }
+.sec { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px 40px; }
+.label { font-family: var(--f-mono); font-size: 13px; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin: 4px 0 0; }
+h2 { font-family: var(--f-display); font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 18px; text-wrap: balance; }
+p { margin: 0 0 14px; max-width: 65ch; }
+
+/* skills */
+.skills { display: grid; gap: 0; }
+.skill { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+.skill:first-child { padding-top: 0; }
+.skill dt { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+.skill dd { margin: 0; }
+
+/* projects */
+.proj { padding-block: 28px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px 36px; }
+.proj:first-child { padding-top: 0; }
+.proj:last-child { border-bottom: 0; padding-bottom: 0; }
+.proj h3 { font-family: var(--f-display); font-size: 1.35rem; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 8px; }
+.ask { color: var(--muted); font-size: .95rem; margin: 0 0 14px; }
+.tools { font-family: var(--f-mono); font-size: 12.5px; color: var(--accent); margin: 0; }
+.big { font-family: var(--f-display); font-weight: 800; font-size: 2.2rem; line-height: 1; letter-spacing: -.02em; margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+.proj ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.proj li { max-width: 62ch; }
+
+/* journey */
+.tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.tl li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 24px; padding-block: 18px; border-bottom: 1px solid var(--rule); }
+.tl li:first-child { padding-top: 0; }
+.tl li:last-child { border-bottom: 0; padding-bottom: 0; }
+.when { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+.tl h3 { margin: 0 0 2px; font-size: 1.05rem; font-weight: 600; }
+.tl .where { color: var(--muted); margin: 0 0 6px; }
+.tl ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+
+/* contact */
+.contact { display: grid; gap: 0; }
+.crow { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 8px 24px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+.crow:first-child { padding-top: 0; }
+.crow .k { font-family: var(--f-mono); font-size: 13px; color: var(--muted); }
+.crow .v { font-family: var(--f-mono); font-size: 15px; overflow-wrap: anywhere; user-select: all; }
+.copy { font-family: var(--f-mono); font-size: 12px; background: transparent; color: var(--accent); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+footer { border-top: 1px solid var(--rule); padding-block: 28px 40px; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 36px 44px; }
+  .sec { grid-template-columns: minmax(0, 1fr); }
+  .proj { grid-template-columns: minmax(0, 1fr); }
+  .skill, .tl li { grid-template-columns: minmax(0, 1fr); }
+  .crow { grid-template-columns: minmax(0, 1fr) auto; }
+  .crow .k { grid-column: 1 / -1; }
+  section { padding-block: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .top nav a, .copy { transition: color .15s, border-color .15s, filter .15s; }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="mark">yuvaraj.m</span>
+    <nav aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#journey">journey</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Data Analyst &middot; Chennai</p>
+        <h1>Yuvaraj M</h1>
+        <p class="lede">I clean data with Python, query it with SQL and turn it into Power BI dashboards people can act on.</p>
+        <div class="actions">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="query" aria-label="A SQL query describing Yuvaraj">
+        <div class="bar">query.sql</div>
+<pre><span class="kw">SELECT</span> name, role, tools
+<span class="kw">FROM</span>   analysts
+<span class="kw">WHERE</span>  city = 'Chennai'
+  <span class="kw">AND</span>  degree = 'B.Sc. Mathematics'
+  <span class="kw">AND</span>  open_to_work = <span class="kw">TRUE</span>;</pre>
+        <div class="res">
+          <table>
+            <thead><tr><th>name</th><th>role</th><th>tools</th></tr></thead>
+            <tbody><tr><td>Yuvaraj M</td><td>Data Analyst</td><td>Python, Oracle SQL, Power BI</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="sec">
+        <p class="label">About</p>
+        <div>
+          <h2>Mathematics graduate, building a career in data.</h2>
+          <p>I hold a B.Sc. in Mathematics from DRBCCC Hindu College, Madras University (2023&ndash;2026). I completed a Data Analytics with Python internship and built four data projects that take raw records through cleaning, analysis and reporting.</p>
+          <p>I enjoy finding the question inside a messy dataset, then showing the answer in a form that a manager can read in a few seconds. I am looking for an entry-level Data Analyst role.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec">
+        <p class="label">Skills</p>
+        <div>
+          <h2>Tools I work with</h2>
+          <dl class="skills">
+            <div class="skill"><dt>Programming</dt><dd>Python (Pandas, NumPy, Matplotlib, Requests), SQL (Oracle SQL, SQLite)</dd></div>
+            <div class="skill"><dt>SQL concepts</dt><dd>SELECT, WHERE, ORDER BY, GROUP BY, HAVING, aggregate functions, subqueries</dd></div>
+            <div class="skill"><dt>Analysis</dt><dd>Data cleaning, exploratory data analysis (EDA), data handling, API data collection, statistical analysis with SPSS</dd></div>
+            <div class="skill"><dt>Visualization &amp; BI</dt><dd>Power BI, dashboard design, KPI cards, charts, slicers, reporting</dd></div>
+            <div class="skill"><dt>Spreadsheets</dt><dd>Microsoft Excel for data handling and basic analysis</dd></div>
+            <div class="skill"><dt>Working style</dt><dd>Analytical thinking, problem solving, attention to detail, willingness to learn</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec">
+        <p class="label">Projects</p>
+        <div>
+          <h2>Four projects, from raw data to report</h2>
+
+          <article class="proj">
+            <div>
+              <p class="big">50,001</p>
+              <h3>Swiggy Food Delivery Analysis</h3>
+              <p class="ask">Where does revenue come from, and how well do deliveries perform?</p>
+              <p class="tools">Python &middot; Pandas &middot; SQL &middot; Power BI</p>
+              <p class="tools"><a href="https://github.com/yuvarajm-data/swiggy-food-delivery-analysis" target="_blank" rel="noopener">View on GitHub</a></p>
+            </div>
+            <ul>
+              <li>Cleaned 50,001 food delivery records using Python (Pandas) and Power BI: trimmed text fields, converted data types, filled missing customer ratings with the median and added new columns for analysis.</li>
+              <li>Used SQL queries to study revenue, order status, payment methods, customer ratings and delivery performance.</li>
+              <li>Built an interactive Power BI dashboard with KPI cards, slicers and charts for sales trends, city performance and payment analysis.</li>
+            </ul>
+          </article>
+
+          <article class="proj">
+            <div>
+              <h3>Automated Weather Data Collection &amp; Analytics Dashboard</h3>
+              <p class="ask">How do air quality and weather compare across cities?</p>
+              <p class="tools">Python &middot; Requests &middot; SQLite &middot; SQL &middot; Power BI</p>
+              <p class="tools"><a href="https://github.com/yuvarajm-data/Live_Weather_Analytics" target="_blank" rel="noopener">View on GitHub</a></p>
+            </div>
+            <ul>
+              <li>Built a Python script using the Open-Meteo API to collect wind speed, European AQI, PM2.5, PM10, carbon monoxide and nitrogen dioxide data for different cities.</li>
+              <li>Automated collection every 15 minutes with Windows Task Scheduler and stored the data in a SQLite database.</li>
+              <li>Built a Power BI dashboard on the database to analyze air quality and pollutants by city. Data updates when the dashboard is refreshed, and the laptop must be on for the scheduled script to run.</li>
+            </ul>
+          </article>
+
+          <article class="proj">
+            <div>
+              <h3>Retail Sales Analysis: Top 5 Products</h3>
+              <p class="ask">Which five products perform best, and in which regions?</p>
+              <p class="tools">Oracle SQL &middot; Power BI</p>
+            </div>
+            <ul>
+              <li>Identified the top 5 performing products from retail sales data using Oracle SQL aggregates.</li>
+              <li>Designed dashboard views for total sales, quantity, profit and monthly sales trends.</li>
+              <li>Presented region-wise sales performance with Power BI visualizations.</li>
+            </ul>
+          </article>
+
+          <article class="proj">
+            <div>
+              <h3>HR Analysis Dashboard</h3>
+              <p class="ask">How is the workforce spread across departments and job roles?</p>
+              <p class="tools">Power BI &middot; Excel</p>
+            </div>
+            <ul>
+              <li>Structured employee and workforce data for HR analysis.</li>
+              <li>Built views for employee count, department-wise headcount and job roles.</li>
+              <li>Used KPI cards, charts and filters to show employee distribution and workforce trends.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="sec">
+        <p class="label">Journey</p>
+        <div>
+          <h2>Education, internship and training</h2>
+          <ol class="tl">
+            <li>
+              <span class="when">2023 &ndash; 2026</span>
+              <div>
+                <h3>B.Sc. Mathematics</h3>
+                <p class="where">DRBCCC Hindu College, Madras University</p>
+              </div>
+            </li>
+            <li>
+              <span class="when">May &ndash; Jun 2025</span>
+              <div>
+                <h3>Data Analytics with Python, Intern</h3>
+                <p class="where">CSC Computer Education, Chennai</p>
+                <ul>
+                  <li>Cleaned and explored datasets with Python (Pandas, NumPy).</li>
+                  <li>Created Matplotlib visualizations to spot patterns and trends.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <span class="when">Jun 2026</span>
+              <div>
+                <h3>Data Analyst Training</h3>
+                <p class="where">Nexjere Solutions</p>
+              </div>
+            </li>
+            <li>
+              <span class="when">Certification</span>
+              <div>
+                <h3>Statistical Package for the Social Sciences (SPSS)</h3>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="sec">
+        <p class="label">Contact</p>
+        <div>
+          <h2>Hiring for a data role? Let's talk.</h2>
+          <div class="contact">
+            <div class="crow"><span class="k">Email</span><span class="v" id="v-email">info.yuvarajm@gmail.com</span><button class="copy" type="button" data-target="v-email">Copy</button></div>
+            <div class="crow"><span class="k">Phone</span><span class="v" id="v-phone">+91 8190914920</span><button class="copy" type="button" data-target="v-phone">Copy</button></div>
+            <div class="crow"><span class="k">LinkedIn</span><span class="v" id="v-linkedin">Yuvaraj M</span><span></span></div>
+            <div class="crow"><span class="k">GitHub</span><span class="v" id="v-github">Projects on GitHub</span><span></span></div>
+            <div class="crow"><span class="k">Location</span><span class="v">Chennai, Tamil Nadu</span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Yuvaraj M &middot; Data Analyst</span>
+    <span>Python &middot; SQL &middot; Power BI</span>
+  </footer>
+</div>
+
+<script>
+// Paste profile URLs here and the contact rows turn into links.
+var LINKS = { linkedin: "", github: "https://github.com/yuvarajm-data" };
+
+Object.keys(LINKS).forEach(function (key) {
+  var url = LINKS[key], el = document.getElementById("v-" + key);
+  if (url && el) {
+    var a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = el.textContent;
+    el.textContent = ""; el.appendChild(a);
+  }
+});
+
+document.querySelectorAll(".copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var el = document.getElementById(btn.getAttribute("data-target"));
+    var text = el.textContent.trim();
+    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected"; setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+    }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
